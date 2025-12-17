@@ -1,11 +1,11 @@
-package com.udemy01.demo01.controller;
+package com.sboot.simple.controller;
 
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.udemy01.demo01.model.FibbToMeResponse;
+import com.sboot.simple.model.FibbToMeResponse;
 
 @RestController
 public class FibbSeqController {
@@ -13,7 +13,6 @@ public class FibbSeqController {
 	@GetMapping("fibb-to-me")	
     public FibbToMeResponse Fibb() {
     	int randomIndex = ThreadLocalRandom.current().nextInt(10);
-    	System.out.println("random index 0 - 10: " + randomIndex);
     	String fibbDescription = "";
     	int fibbNum = 1;
     	int prevFibbNum = 0, prevIdx = randomIndex -1;
@@ -37,7 +36,6 @@ public class FibbSeqController {
     		b = next;	
     	}
     	
-    	System.out.println("next Fibb Num: " + nextFibbNum);
         return new FibbToMeResponse(fibbNum, prevFibbNum, nextFibbNum, fibbDescription);
     }
 }

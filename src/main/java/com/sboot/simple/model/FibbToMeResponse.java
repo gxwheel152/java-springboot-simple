@@ -1,4 +1,4 @@
-package com.udemy01.demo01.model;
+package com.sboot.simple.model;
 
 public class FibbToMeResponse {
     private int fibbNum;
